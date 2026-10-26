@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# Les taux doivent toujours être frais : pas de cache sur taux.json
+[[headers]]
+  for = "/taux.json"
+  [headers.values]
+    Cache-Control = "no-cache"
