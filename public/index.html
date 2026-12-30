@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GGE Change, bureau de change agréé à Ouagadougou</title>
+<meta name="description" content="Bureau de change agréé à Ouagadougou, avenue Kwame Nkrumah. Calculez votre montant et réservez vos devises : euro, dollar, riyal, livre, yuan et plus.">
+<meta name="theme-color" content="#00573D">
+<meta property="og:title" content="GGE Change, bureau de change à Ouagadougou">
+<meta property="og:description" content="Calculez votre montant et réservez vos devises.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* Une seule couleur : le vert. Il est réservé au calculateur et aux actions. */
+:root{--green:#00573D;--green-line:#3E8069;--pale:#EAF3EF;--ink:#10231C;--muted:#55675F;--rule:#D3DED9;--bad:#A8321A;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,dl,dd{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.1;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(27px,4vw,36px)}
+a{color:inherit;text-underline-offset:3px}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.nb{white-space:nowrap}
+.muted{color:var(--muted);font-size:15px}
+
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;padding-top:env(safe-area-inset-top,0px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em}.logo svg{width:34px;height:34px}
+.top .tel{font-weight:600;min-height:44px;display:flex;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:active{opacity:.85}.btn:disabled{opacity:.55}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.calc{background:var(--green);color:#fff;padding-block:36px 40px}
+.calc .wrap{display:grid;gap:28px}
+.calc h1{font-size:clamp(34px,5.4vw,56px);max-width:11em}
+.calc :focus-visible{outline-color:#fff}
+.box{background:#fff;color:var(--ink);border-radius:8px;position:relative}
+.line-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;padding:16px 18px 14px}
+.line-in+.line-in{border-top:1px solid var(--rule)}
+.line-in label{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.line-in input{width:100%;border:0;padding:0;background:none;font-size:clamp(34px,9vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.15;outline:0}
+.line-in:focus-within{box-shadow:inset 0 -3px 0 var(--green)}
+.unit{font-size:19px;font-weight:600;min-height:48px;display:flex;align-items:center}
+select.unit{border:0;border-radius:6px;background:var(--pale);padding:0 10px;cursor:pointer}
+.in{display:flex;flex-direction:column}
+.swapper{border:0;background:none;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:52px;cursor:pointer}
+.calc .note{margin-top:4px;font-size:16px;min-height:3em}
+.calc .btn{background:#fff;color:var(--green);width:100%;margin-top:14px}
+
+section.s{padding-block:56px 0}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th{font-size:15px;font-weight:400;color:var(--muted);text-align:right;padding:8px 0 8px 14px;vertical-align:bottom;line-height:1.25}
+td{border-top:1px solid var(--rule);padding:0;text-align:right;font-size:19px;font-weight:600;height:58px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td button{border:0;background:none;padding:0;min-height:56px;width:100%;text-align:left;cursor:pointer;font-size:17px;font-weight:500}
+td.na{font-size:15px;font-weight:400;color:var(--muted)}
+
+.sum{background:var(--pale);border-radius:8px;padding:16px 18px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sum b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.25}.sum a{font-weight:600;min-height:44px;display:flex;align-items:center}
+form .f{display:block;margin-top:18px;font-weight:500}
+form .f input{display:block;width:100%;min-height:54px;margin-top:6px;border:1.5px solid #8A9B94;border-radius:8px;background:#fff;padding:10px 14px;font-weight:400}
+form .f.err input{border-color:var(--bad)}.msg{color:var(--bad);font-size:15px;font-weight:400}
+form .btn{width:100%;margin:22px 0 12px}
+.ticket{background:var(--pale);border-radius:8px;padding:22px 20px;margin-top:18px}.ticket .code{font-size:32px;font-weight:700;letter-spacing:.02em}
+.acts{display:grid;gap:10px;margin-top:18px}
+
+.facts{margin-top:18px}.facts div{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:5.6em 1fr;gap:12px}.facts dt{color:var(--muted)}.facts dd{font-weight:500}
+details{border-top:1px solid var(--rule)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:500;padding:15px 0;min-height:54px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1}details[open] summary::after{content:"−"}details p{padding-bottom:18px;color:var(--muted);max-width:62ch}
+footer{margin-top:56px;border-top:1px solid var(--rule);padding-block:24px calc(32px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}footer p+p{margin-top:6px}
+@media (min-width:800px){
+  .calc{padding-block:72px}.calc .wrap{grid-template-columns:1fr 440px;gap:56px;align-items:start}
+  section.s{padding-block:80px 0}section.s>.wrap{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+  table,.sum,.facts{margin-top:0}form .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.acts{grid-template-columns:repeat(3,auto);justify-content:start}.head p{margin-top:12px}
+}
+@media (max-width:799px){.head p{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="3.6" stroke-linecap="square"><path d="M30 6H6V30H30V18H20" stroke="#10231C"/><path d="M18 42H42V18H18V30H28" stroke="#00573D"/></svg>GGE Change</a>
+  <a class="tel" href="tel:+22625306532">Appeler</a>
+</div></header>
+
+<main>
+<section class="calc" id="calculer"><div class="wrap">
+  <h1>Combien <span class="nb">voulez-vous</span> changer ?</h1>
+  <div>
+    <div class="box"><div class="in">
+      <div class="line-in" id="l-cfa"><label for="cfa"></label><input id="cfa" inputmode="numeric" autocomplete="off"><span class="unit">F CFA</span></div>
+      <div class="line-in" id="l-dev"><label for="dev"></label><input id="dev" inputmode="decimal" autocomplete="off"><select class="unit" id="cur" aria-label="Devise"></select></div>
+    </div></div>
+    <button type="button" id="swap-t" class="swapper"></button>
+    <p class="note" id="note" role="status"></p>
+    <a class="btn go" href="#reserver">Réserver ce montant</a>
+    <noscript><p>Activez JavaScript pour calculer, ou appelez le +226 25 30 65 32.</p></noscript>
+  </div>
+</div></section>
+
+<section class="s" id="taux"><div class="wrap">
+  <div class="head"><h2>Taux du jour</h2><p class="muted" id="t-info"></p></div>
+  <table><thead id="t-head"></thead><tbody id="t-body"></tbody></table>
+</div></section>
+
+<section class="s" id="reserver"><div class="wrap">
+  <div class="head"><h2>Réserver</h2><p class="muted">C'est gratuit et sans engagement. L'agence vous rappelle pour confirmer le taux, et vous payez au guichet.</p></div>
+  <div>
+    <form id="req" novalidate>
+      <div class="sum"><div><span id="r-sens"></span><b id="r-mt"></b></div><a href="#calculer">Modifier</a></div>
+      <p class="msg" id="r-err" hidden>Indiquez d'abord un montant dans le calculateur.</p>
+      <label class="f" id="f-nom">Nom et prénom<input id="r-nom" autocomplete="name"></label>
+      <div class="two">
+        <label class="f" id="f-tel">Téléphone<input id="r-tel" type="tel" autocomplete="tel" placeholder="+226"></label>
+        <label class="f" id="f-date">Jour de passage<input id="r-date" type="date"></label>
+      </div>
+      <button class="btn" id="r-send">Envoyer ma réservation</button>
+      <p class="muted">Votre nom et votre téléphone servent uniquement à préparer votre passage et à vous rappeler. <a href="/mentions-legales.html">En savoir plus</a></p>
+    </form>
+    <div id="r-ticket" role="status"></div>
+  </div>
+</div></section>
+
+<section class="s" id="agence"><div class="wrap">
+  <div class="head"><h2>Nous trouver</h2></div>
+  <div>
+    <dl class="facts">
+      <div><dt>Adresse</dt><dd>Avenue Kwame Nkrumah, en face de l'hôtel Palm Beach, Ouagadougou</dd></div>
+      <div><dt>Horaires</dt><dd><span class="nb">Lundi au vendredi</span> <span class="nb">8h à 18h</span><br>Samedi 8h à 13h<br>Dimanche fermé</dd></div>
+      <div><dt>Téléphone</dt><dd>+226 25 30 65 32</dd></div>
+      <div><dt>WhatsApp</dt><dd>+226 60 22 83 02</dd></div>
+    </dl>
+    <div class="acts"><a class="btn" href="https://wa.me/22660228302" target="_blank" rel="noopener">Écrire sur WhatsApp</a><a class="btn line" href="tel:+22625306532">Appeler</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Hotel+Palm+Beach+avenue+Kwame+Nkrumah+Ouagadougou" target="_blank" rel="noopener">Voir l'itinéraire</a></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="head"><h2>Avant de venir</h2></div>
+  <div>
+    <details><summary>Que dois-je apporter ?</summary><p>Votre pièce d'identité : passeport, CNIB ou titre de séjour. Selon le montant et le motif, un justificatif peut être demandé, comme un billet d'avion ou une attestation d'inscription.</p></details>
+    <details><summary>Pourquoi le prix diffère-t-il du cours officiel ?</summary><p>Le cours officiel sert de référence. Le bureau de change achète un peu en dessous et vend un peu au-dessus : c'est sa marge. L'euro officiel est fixé à 655,957 F CFA. Les autres cours viennent de la Banque centrale européenne.</p></details>
+    <details><summary>Vous êtes une entreprise ou une ONG ?</summary><p>Appelez l'agence : les fonds peuvent être préparés à l'avance, et vous recevez un reçu à chaque opération.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>GGE-Burkina, bureau de change agréé n° 0081/2009-013 E</p><p>01 BP 5391 Ouagadougou 01</p><p><a href="/mentions-legales.html">Mentions légales</a></p></div></footer>
+<form name="reservation" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="code"><input name="sens"><input name="devise"><input name="montant"><input name="estimation"><input name="date"><input name="nom"><input name="tel"></form>
+
+<script>
+(() => {
+const PEG=655.957, CURS={USD:'Dollar US',EUR:'Euro',SAR:'Riyal saoudien',GBP:'Livre sterling',CAD:'Dollar canadien',CHF:'Franc suisse',CNY:'Yuan',MAD:'Dirham marocain',GHS:'Cedi',NGN:'Naira'};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}), fd=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+const fr=v=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:v<10?4:2}).format(v);
+const num=v=>typeof v==='number'&&v>0?v:null, iso=d=>d.toISOString().slice(0,10); // Ouagadougou = heure UTC
+const lire=t=>{const n=Number(String(t).replace(/\s/g,'').replace(',','.'));return n>0&&isFinite(n)?n:0};
+let bce={}, gge={}, publie=null;
+let sens='achat', cur='USD', saisi='dev', dev=200, cfa=0;
+
+const duJour=()=>!!publie&&publie.slice(0,10)===iso(new Date());
+const officiel=c=>c==='EUR'?PEG:c==='SAR'?(bce.USD?PEG/bce.USD/3.75:null):bce[c]>0?PEG/bce[c]:null;
+const epuise=c=>duJour()&&gge[c]?.stock===false;
+const prix=(c,s)=>!duJour()||(s==='achat'&&epuise(c))?null:num(gge[c]?.[s==='achat'?'vente':'rachat']);
+function taux(){const p=prix(cur,sens);if(p)return{v:p,gge:true};if(sens==='achat'&&epuise(cur))return null;const o=officiel(cur);return o?{v:o,gge:false}:null}
+
+/* calculateur : les deux montants sont modifiables */
+function calcul(actif){
+  const t=taux();
+  if(t){if(saisi==='dev')cfa=dev*t.v;else dev=cfa/t.v}else if(saisi==='dev')cfa=0;else dev=0;
+  if(actif!=='cfa')$('#cfa').value=cfa?f0.format(cfa):'';
+  if(actif!=='dev')$('#dev').value=dev?fd.format(dev):'';
+  const o=officiel(cur);
+  $('#note').textContent=!t?(epuise(cur)&&sens==='achat'?cur+' indisponible à la vente aujourd\'hui.':'Le taux du '+CURS[cur].toLowerCase()+' est donné en agence.')
+    :t.gge?'1 '+cur+' = '+fr(t.v)+' F CFA, notre taux du jour.'+(o?' Cours officiel : '+fr(o)+'.':'')
+    :'Estimation au cours officiel (1 '+cur+' = '+fr(t.v)+' F CFA), hors marge. Le prix au guichet sera différent.';
+  $('#r-sens').textContent=sens==='achat'?'Vous achetez':'Vous vendez';
+  $('#r-mt').textContent=dev?fd.format(dev)+' '+cur+(cfa?(t.gge?', soit environ ':', estimation hors marge ')+f0.format(cfa)+' F CFA':''):'Aucun montant';
+}
+function direction(){
+  const a=sens==='achat', p=$('.in');
+  p.append($(a?'#l-cfa':'#l-dev'),$(a?'#l-dev':'#l-cfa'));
+  $('#l-cfa label').textContent=a?'Vous donnez':'Vous recevez';$('#l-dev label').textContent=a?'Vous recevez':'Vous donnez';
+  $('#swap-t').textContent=a?'J\'ai des devises à vendre':'Je veux acheter des devises';
+}
+$('#cur').innerHTML=Object.keys(CURS).map(c=>`<option value="${c}">${c}</option>`).join('');
+$('#cur').onchange=e=>{cur=e.target.value;calcul()};
+$('#dev').oninput=e=>{saisi='dev';dev=lire(e.target.value);calcul('dev')};
+$('#cfa').oninput=e=>{saisi='cfa';cfa=lire(e.target.value);calcul('cfa')};
+for(const i of ['#dev','#cfa']){$(i).onfocus=e=>e.target.select();$(i).onblur=()=>calcul()}
+$('#swap-t').onclick=()=>{sens=sens==='achat'?'vente':'achat';direction();calcul()};
+
+/* taux */
+function tableau(){
+  const j=duJour();
+  $('#t-info').textContent=j?'En F CFA pour 1 unité. Mis à jour à '+new Date(publie).toLocaleTimeString('fr-FR',{timeZone:'Africa/Ouagadougou',hour:'2-digit',minute:'2-digit'})+'.':'Nos prix du jour ne sont pas encore publiés. Voici le cours officiel, en F CFA pour 1 unité.';
+  $('#t-head').innerHTML=j?'<tr><th scope="col">Devise</th><th scope="col">Nous achetons</th><th scope="col">Nous vendons</th></tr>':'<tr><th scope="col">Devise</th><th scope="col">Cours officiel</th></tr>';
+  const td=(v,na='en agence')=>v?`<td>${fr(v)}</td>`:`<td class="na">${na}</td>`;
+  $('#t-body').innerHTML=Object.keys(CURS).map(c=>`<tr><td><button type="button" data-c="${c}">${CURS[c]}</button></td>${j?td(prix(c,'vente'))+td(prix(c,'achat'),epuise(c)?'indisponible':'en agence'):td(officiel(c))}</tr>`).join('');
+}
+$('#t-body').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=$('#cur').value=b.dataset.c;calcul();$('#calculer').scrollIntoView()};
+function tout(){tableau();if(!['cfa','dev'].includes(document.activeElement?.id))calcul();else calcul(document.activeElement.id)}
+
+/* réservation */
+const dimanche=d=>new Date(d+'T12:00:00Z').getUTCDay()===0;
+{const d=new Date(Date.now()+864e5);if(d.getUTCDay()===0)d.setUTCDate(d.getUTCDate()+1);$('#r-date').value=iso(d);$('#r-date').min=iso(new Date())}
+function err(id,m){const f=$(id);f.classList.toggle('err',!!m);f.querySelector('.msg')?.remove();if(m)f.insertAdjacentHTML('beforeend',`<span class="msg">${esc(m)}</span>`);return !m}
+async function envoyer(d){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  try{return(await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'reservation',...d}).toString(),signal:c.signal})).ok}catch{return false}finally{clearTimeout(t)}
+}
+$('#req').onsubmit=async e=>{
+  e.preventDefault();
+  const nom=$('#r-nom').value.trim(),tel=$('#r-tel').value.trim(),date=$('#r-date').value;
+  $('#r-err').hidden=dev>0;
+  const ok=[dev>0,err('#f-nom',nom.length>=3?'':'Indiquez votre nom.'),err('#f-tel',tel.replace(/\D/g,'').length>=8?'':'Indiquez un numéro complet, par exemple +226 70 00 00 00.'),err('#f-date',!date||date<iso(new Date())?'Choisissez un jour à venir.':dimanche(date)?'L\'agence est fermée le dimanche.':'')].every(Boolean);
+  if(!ok)return;
+  const code='GGE-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
+  const jour=new Date(date+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}), mt=fd.format(dev)+' '+cur;
+  const b=$('#r-send');b.disabled=true;b.textContent='Envoi en cours';
+  const ok2=await envoyer({code,sens,devise:cur,montant:String(Math.round(dev*100)/100),estimation:cfa?String(Math.round(cfa)):'',date,nom,tel});
+  b.disabled=false;b.textContent='Envoyer ma réservation';
+  const texte=`Bonjour, je souhaite ${sens==='achat'?'acheter':'vendre'} ${mt}, ${jour}. Nom : ${nom}. Téléphone : ${tel}. Code : ${code}`;
+  $('#r-ticket').innerHTML=`<div class="ticket"><p>${ok2?'Réservation envoyée. Votre code :':'La réservation n\'est pas partie. Envoyez-la sur WhatsApp, le message est déjà prêt.'}</p>${ok2?`<p class="code">${code}</p>`:''}<p>${sens==='achat'?'Achat':'Vente'} de ${esc(mt)}, ${esc(jour)}.</p>${ok2?'<p>L\'agence vous rappelle pour confirmer. Au guichet, montrez ce code et votre pièce d\'identité.</p>':`<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/22660228302?text=${encodeURIComponent(texte)}">Envoyer sur WhatsApp</a></div>`}</div>`;
+  if(ok2)$('#req').hidden=true;$('#r-ticket').scrollIntoView({block:'center'});
+};
+
+/* données : /api/taux (page /agents) et cours BCE en direct, avec taux.json en secours */
+const json=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+async function charger(){try{const t=await json('/api/taux');gge=t.gge||{};publie=t.publie_le||null}catch{}tout()}
+direction();tout();charger();
+setInterval(charger,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger()});
+json('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CHF,CAD,CNY').catch(()=>json('/taux.json').then(t=>t.officiel_secours)).then(d=>{bce=d.rates;tout()}).catch(()=>{});
+})();
+</script>
+</body></html>
