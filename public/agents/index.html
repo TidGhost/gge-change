@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Espace agents · GGE Change</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ground:#F2F3F6;--card:#fff;--ink:#171A2B;--muted:#5A5E70;--rule:#D8DBE3;--key:#E6E8EE;--accent:#B5462A;--on-accent:#fff;--device:#1C2552;--bad:#B23A1E;--bad-bg:#F5DED6;--ok:#2F6B47;--ok-bg:#E1ECE4;--warn:#7E5300;--warn-bg:#F4E6C6}
+@media (prefers-color-scheme:dark){:root{--ground:#0F1220;--card:#181C2E;--ink:#E9EAF2;--muted:#A3A7BB;--rule:#2A2F45;--key:#222740;--accent:#E07A5C;--on-accent:#1A0F0A;--device:#19214A;--bad:#F2876B;--bad-bg:#3A1F18;--ok:#7CC49A;--ok-bg:#18301F;--warn:#EBC46E;--warn-bg:#382B10;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--device);color:#EEF0F8;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px}
+header div{max-width:640px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+main{max-width:640px;margin:auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+h1{font-size:18px;margin:0}h2{font-size:20px;margin:28px 0 8px}p{margin:8px 0}.small{font-size:14px;color:var(--muted)}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 18px;font-weight:600;background:var(--key);cursor:pointer}
+button:disabled{opacity:.5}.p{background:var(--accent);color:var(--on-accent);width:100%}header button{background:#283368;color:#EEF0F8;min-height:44px;padding:8px 14px;font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:12px}
+label{display:block;font-size:13px;color:var(--muted)}input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid transparent;border-radius:10px;background:var(--key);padding:10px 12px;margin-top:4px;font-size:18px;color:var(--ink)}
+input.bad{border-color:var(--bad)}form label+label{margin-top:12px}form button{margin-top:16px}
+.d-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.d-in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.st{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:15px;color:var(--ink)}.st input{width:22px;height:22px;accent-color:var(--accent)}
+.msg{border-radius:12px;padding:12px 14px;margin-top:12px}.err{background:var(--bad-bg);color:var(--bad)}.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}
+.row{display:flex;gap:10px;margin-top:16px}.row button{flex:1}table{width:100%;border-collapse:collapse}td,th{padding:10px 4px;border-bottom:1px solid var(--rule);text-align:right;font-size:15px}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:var(--muted);font-weight:500}
+.j{padding:12px 0;border-bottom:1px solid var(--rule);font-size:14.5px}.a{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+</style></head><body>
+<header><div><h1>GGE Change · Agents</h1><button id="sortir" hidden>Se déconnecter</button></div></header>
+<main>
+<div class="msg warn" id="test" hidden><b>Mode test.</b> Les taux publiés ici n'apparaissent pas sur le vrai site.</div>
+<div id="info" role="status" aria-live="polite"></div>
+<section id="v-login" hidden><form class="card" id="login"><label>Nom<input id="nom" autocomplete="username" autocapitalize="none" required></label><label>Mot de passe<input id="mdp" type="password" autocomplete="current-password" required></label><button class="p">Se connecter</button></form></section>
+<section id="v-saisie" hidden>
+  <h2>Taux du jour</h2><p class="small" id="etat"></p><p class="small">Prix en F CFA pour 1 unité. Laissez vide si le taux est donné en agence.</p>
+  <div id="devises"></div><div class="row"><button class="p" id="verifier">Vérifier avant de publier</button></div>
+  <h2>Dernières publications</h2><div class="card" id="journal"></div>
+  <div id="v-equipe" hidden><h2>Agents</h2><div class="card"><div id="equipe"></div>
+    <form id="ajout"><label>Nom de l'agent<input id="a-nom" autocomplete="off" required></label><label>Mot de passe (10 caractères minimum)<input id="a-mdp" type="password" autocomplete="new-password" minlength="10" required></label><button class="p">Ajouter ou changer le mot de passe</button></form></div></div>
+</section>
+<section id="v-verif" hidden><h2>Vérifiez les taux</h2><div class="card"><table><thead><tr><th>Devise</th><th>Achat</th><th>Vente</th><th>Stock</th></tr></thead><tbody id="recap"></tbody></table></div><div id="alertes"></div>
+  <div class="row"><button id="retour">Corriger</button><button class="p" id="publier">Publier</button></div></section>
+</main>
+<script>
+(() => {
+const NOMS={USD:'Dollar US',EUR:'Euro',SAR:'Riyal saoudien',GBP:'Livre sterling',CAD:'Dollar canadien',CHF:'Franc suisse',CNY:'Yuan',MAD:'Dirham marocain',GHS:'Cedi',NGN:'Naira'};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fr=v=>v==null?'—':new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4}).format(v);
+const date=d=>new Date(d).toLocaleString('fr-FR',{timeZone:'Africa/Ouagadougou',dateStyle:'medium',timeStyle:'short'});
+let etat=null, gge=null, off={EUR:655.957};
+const CH={rachat:'achat',vente:'vente',stock:'stock'}, val=v=>v===true?'disponible':v===false?'indisponible':fr(v);
+function voir(v){for(const x of ['login','saisie','verif'])$('#v-'+x).hidden=x!==v;$('#sortir').hidden=v==='login';scrollTo(0,0)}
+function info(m,t='err'){$('#info').innerHTML=m?`<div class="msg ${t}">${esc(m)}</div>`:'';if(m)scrollTo(0,0)}
+async function api(a,corps){
+  let r,d;try{r=await fetch('/api/agents/'+a,corps?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corps)}:{cache:'no-store'});d=await r.json()}catch{return{statut:0,erreur:'Connexion impossible. Vérifiez internet et réessayez.'}}
+  return{...d,statut:r.status}
+}
+function perdu(r){if(r.statut===401){voir('login');return true}return false}
+async function charger(message){
+  const r=await api('etat');if(r.test)$('#test').hidden=false;
+  if(r.statut!==200){voir('login');if(r.statut!==401)info(r.erreur);return}
+  etat=r;const auj=r.publie_le&&new Date(r.publie_le).toISOString().slice(0,10)===new Date().toISOString().slice(0,10);
+  $('#etat').textContent='Bonjour '+r.nom+'. '+(!r.publie_le?'Aucun taux publié pour le moment.':(auj?'Publiés le ':'À republier : les derniers taux datent du ')+date(r.publie_le)+'.');
+  dessiner(r.gge);journal();voir('saisie');if(message)info(message,'ok');
+  $('#v-equipe').hidden=r.role!=='responsable';if(r.role==='responsable')equipe();
+}
+function dessiner(g){$('#devises').innerHTML=Object.keys(NOMS).map(c=>`<div class="card" data-c="${c}"><div class="d-top"><b>${c} · ${NOMS[c]}</b><span class="small" data-off>${off[c]?'officiel '+fr(Math.round(off[c]*100)/100):''}</span></div><div class="d-in"><label>Achat au client<input inputmode="decimal" autocomplete="off" data-k="rachat" value="${g[c].rachat==null?'':String(g[c].rachat).replace('.',',')}"></label><label>Vente au client<input inputmode="decimal" autocomplete="off" data-k="vente" value="${g[c].vente==null?'':String(g[c].vente).replace('.',',')}"></label></div><label class="st"><input type="checkbox" data-k="stock" ${g[c].stock?'checked':''}>Disponible à la vente</label></div>`).join('')}
+function journal(){$('#journal').innerHTML=etat.journal.length?etat.journal.map(j=>`<div class="j"><b>${esc(j.agent)}</b> · ${date(j.le)}<br>${j.changements.length?j.changements.map(x=>`${esc(x.devise)} ${CH[x.champ]} : ${val(x.avant)} → ${val(x.apres)}`).join('<br>'):'Taux confirmés sans changement'}</div>`).join(''):'<p class="small">Rien pour le moment.</p>'}
+async function equipe(){const r=await api('liste');$('#equipe').innerHTML=(r.agents||[]).map(a=>`<div class="a"><span>${esc(a.nom)}</span><button data-suppr="${esc(a.nom)}">Retirer</button></div>`).join('')||'<p class="small">Aucun agent. Ajoutez le premier ci-dessous.</p>'}
+$('#login').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;const r=await api('connexion',{nom:$('#nom').value,mdp:$('#mdp').value});b.disabled=false;$('#mdp').value='';if(r.statut!==200)return info(r.erreur);info('');charger()};
+$('#sortir').onclick=async()=>{const r=await api('deconnexion',{});if(r.statut!==200&&r.statut!==401)return info(r.erreur);etat=null;$('#devises').innerHTML=$('#journal').innerHTML=$('#equipe').innerHTML='';voir('login');info('Vous êtes déconnecté.','ok')};
+$('#verifier').onclick=()=>{
+  gge={};let pb='';document.querySelectorAll('[data-c]').forEach(el=>{const c=el.dataset.c,o={stock:el.querySelector('[data-k=stock]').checked};
+    for(const k of ['rachat','vente']){const i=el.querySelector(`[data-k=${k}]`),t=i.value.replace(/[\s\u202f\u00a0]/g,'').replace(',','.'),n=t===''?null:/^\d+(\.\d+)?$/.test(t)?Number(t):NaN;const ko=n!==null&&!(n>0&&n<100000);i.classList.toggle('bad',ko);if(ko)pb||=c+' : entrez un nombre, par exemple 598 ou 598,50.';o[k]=n}
+    if(o.rachat&&o.vente&&o.rachat>o.vente){pb||=c+" : le prix d'achat dépasse le prix de vente.";el.querySelectorAll('.d-in input').forEach(i=>i.classList.add('bad'))}gge[c]=o});
+  if(pb)return info(pb);info('');
+  $('#recap').innerHTML=Object.entries(gge).map(([c,o])=>`<tr><td><b>${c}</b></td><td>${fr(o.rachat)}</td><td>${fr(o.vente)}</td><td>${o.stock?'oui':'non'}</td></tr>`).join('');
+  const al=[];for(const[c,o]of Object.entries(gge))for(const k of ['rachat','vente']){const a=etat.gge[c][k];if(!o[k])continue;if(a&&Math.abs(o[k]-a)/a>.05)al.push(`${c} ${CH[k]} : ${fr(a)} → ${fr(o[k])}, plus de 5 % d'écart avec le taux précédent`);else if(!a&&off[c]&&Math.abs(o[k]-off[c])/off[c]>.1)al.push(`${c} ${CH[k]} : ${fr(o[k])}, plus de 10 % d'écart avec le cours officiel`)}
+  $('#alertes').innerHTML=al.length?`<div class="msg warn"><b>Vérifiez bien :</b><br>${al.join('<br>')}<label class="st"><input type="checkbox" id="sur">Ces taux sont corrects</label></div>`:'';
+  $('#publier').disabled=!!al.length;if(al.length)$('#sur').onchange=e=>$('#publier').disabled=!e.target.checked;voir('verif')};
+$('#retour').onclick=()=>{voir('saisie');info('')};
+$('#publier').onclick=async e=>{e.target.disabled=true;const r=await api('publier',{version:etat.publie_le,gge,confirme_ecart:!!$('#sur')?.checked});e.target.disabled=false;
+  if(r.statut===200)return charger('Taux publiés. Ils sont visibles sur le site.');if(perdu(r))return info('Votre session a expiré. Reconnectez-vous.');if(r.statut===409){await charger();return info(r.erreur)}info(r.erreur)};
+$('#ajout').onsubmit=async e=>{e.preventDefault();const r=await api('agent',{nom:$('#a-nom').value,mdp:$('#a-mdp').value});if(r.statut!==200)return perdu(r),info(r.erreur);e.target.reset();info('Agent enregistré.','ok');equipe()};
+$('#equipe').onclick=async e=>{const n=e.target.dataset.suppr;if(!n||!confirm('Retirer '+n+' ? Son accès sera coupé tout de suite.'))return;const r=await api('supprimer',{nom:n});info(r.statut===200?n+' a été retiré.':r.erreur,r.statut===200?'ok':'err');equipe()};
+fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CHF,CAD,CNY').then(r=>r.json()).then(d=>{for(const c in d.rates)off[c]=655.957/d.rates[c];if(off.USD)off.SAR=off.USD/3.75;document.querySelectorAll('[data-c]').forEach(el=>{const v=off[el.dataset.c];if(v)el.querySelector('[data-off]').textContent='officiel '+fr(Math.round(v*100)/100)})}).catch(()=>{});
+charger();
+})();
+</script></body></html>
