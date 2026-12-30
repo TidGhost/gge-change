@@ -1,14 +1,13 @@
 # GGE Change : site vitrine statique
 
-Ce dossier contient tout le site, sans base de données ni serveur à gérer.
-
-| Fichier | Rôle |
+| Élément | Rôle |
 | --- | --- |
-| `index.html` | Le site (une seule page, mobile d'abord, mode clair et sombre) |
-| `taux.json` | **Les taux GGE du jour**, le seul fichier à modifier au quotidien |
-| `favicon.svg` | L'icône (les deux G) |
-| `netlify.toml` | Réglages Netlify (pas de cache sur `taux.json`) |
-| `robots.txt` | Autorise Google à référencer le site |
+| `public/index.html` | Le site public |
+| `public/agents/` | La page de saisie des taux, à l'adresse `/agents` |
+| `public/mentions-legales.html` | Mentions légales et données personnelles |
+| `public/taux.json` | Cours officiels de secours seulement |
+| `netlify/` | Partie serveur : connexion, droits, enregistrement des taux |
+| `tests/` | Tests (`npm install` puis `npm test`) |
 
 ## 1. Mettre le site en ligne (gratuit, 10 minutes)
 
@@ -27,24 +26,13 @@ Chaque modification poussée sur GitHub met le site à jour en moins d'une minut
 
 ## 2. Publier les taux du jour
 
-Ouvre `taux.json` sur GitHub (ça marche aussi depuis un téléphone), clique sur le crayon, modifie, puis « Commit changes ».
+**Réglage unique :** dans Netlify, « Project configuration › Environment variables », ajoute `CODE_RESPONSABLE` (12 caractères minimum, à garder secret), puis relance un déploiement.
 
-```json
-"publie_le": "2026-10-27T08:15",
-"gge": {
-  "USD": { "rachat": 575, "vente": 598, "stock": true },
-  ...
-}
-```
+1. Ouvre `/agents`, nom `responsable`, mot de passe : ce code. Ajoute ensuite un compte par agent.
+2. Chaque matin, l'agent saisit les prix, vérifie et publie. Le site change sans redéploiement.
+3. Même si les prix n'ont pas bougé, il faut republier chaque jour : un taux de la veille n'est plus affiché.
 
-- `rachat` : prix auquel l'agence rachète 1 unité (en F CFA). `vente` : prix auquel elle la vend.
-- Laisse `null` si le taux n'est pas fixé : le site affiche alors « taux donné en agence ». Ne jamais mettre un taux inventé.
-- `"stock": false` affiche « indisponible » à la vente.
-- `publie_le` : date et heure de la saisie, affichées sur le site.
-- Facultatif, pour la courbe : ajoute chaque jour une ligne dans `historique`, par exemple
-  `{ "d": "2026-10-27", "rachat": { "USD": 575 }, "vente": { "USD": 598 } }`.
-
-Attention aux virgules : un fichier mal formé ne casse pas le site, mais les taux GGE ne s'affichent plus. Pour vérifier, colle le contenu sur jsonlint.com.
+Achat supérieur à la vente : refusé. Écart de plus de 5 % : confirmation demandée. Chaque publication est enregistrée avec le nom de l'agent. Retirer un agent coupe son accès aussitôt. Les aperçus Netlify ont leurs propres données de test.
 
 ## 3. Cours officiel
 
@@ -60,16 +48,8 @@ Le formulaire envoie la demande à **Netlify Forms** (gratuit jusqu'à 100 deman
 - Pour les recevoir par e-mail : « Site configuration › Notifications › Form submission notifications › Email ».
 - Hors Netlify, ou en cas d'échec, le client voit son récapitulatif avec un bouton pour appeler l'agence. Aucune demande n'est perdue en silence.
 
-Il n'y a pas de suivi de demande en ligne ni d'espace agence : ça demanderait une base de données. Ce sera la prochaine étape, si besoin.
+Active d'abord « Forms › Enable form detection », puis relance un déploiement. Les réservations n'apparaissent pas dans `/agents`.
 
-## 5. À compléter avant d'en parler autour de toi
-
-Dans `index.html`, cherche les crochets `[` :
-
-- `[Adresse de l'agence]`
-- `[Horaires d'ouverture]`
-- `[numéro d'agrément]`
-
-## 6. Nom de domaine (plus tard)
+## 5. Nom de domaine (plus tard)
 
 Achète par exemple `ggechange.com` ou un domaine en `.bf`, puis dans Netlify, « Domain management › Add a domain ». Netlify indique les réglages DNS à faire et fournit le HTTPS gratuitement.
