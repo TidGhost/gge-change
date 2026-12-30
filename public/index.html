@@ -47,10 +47,10 @@ a{color:inherit;text-underline-offset:3px}button,input,select{font:inherit;color
 .line-in input{width:100%;border:0;padding:0;background:none;font-size:clamp(34px,9vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.15;outline:0}
 .line-in:focus-within{box-shadow:inset 0 -3px 0 var(--green)}
 .unit{font-size:19px;font-weight:600;min-height:48px;display:flex;align-items:center}
-select.unit{border:0;border-radius:6px;background:var(--pale);padding:0 10px;cursor:pointer}
+select.unit{max-width:148px;font-size:17px;border:0;border-radius:6px;background:var(--pale);padding:0 10px;cursor:pointer}
 .in{display:flex;flex-direction:column}
-.swapper{border:0;background:none;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:52px;cursor:pointer}
-.calc .note{margin-top:4px;font-size:16px;min-height:3em}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.seg button{min-height:54px;border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;font-weight:600;font-size:16px;line-height:1.2;padding:8px;cursor:pointer}.seg button[aria-pressed=true]{background:#fff;color:var(--green)}
+.calc .note{margin-top:14px;font-size:16px;min-height:3em}
 .calc .btn{background:#fff;color:var(--green);width:100%;margin-top:14px}
 
 section.s{padding-block:56px 0}
@@ -92,11 +92,11 @@ footer{margin-top:56px;border-top:1px solid var(--rule);padding-block:24px calc(
 <section class="calc" id="calculer"><div class="wrap">
   <h1>Combien <span class="nb">voulez-vous</span> changer ?</h1>
   <div>
+    <div class="seg" role="group" aria-label="Que voulez-vous faire ?"><button type="button" data-sens="achat">J'achète des devises</button><button type="button" data-sens="vente">Je vends mes devises</button></div>
     <div class="box"><div class="in">
       <div class="line-in" id="l-cfa"><label for="cfa"></label><input id="cfa" inputmode="numeric" autocomplete="off"><span class="unit">F CFA</span></div>
       <div class="line-in" id="l-dev"><label for="dev"></label><input id="dev" inputmode="decimal" autocomplete="off"><select class="unit" id="cur" aria-label="Devise"></select></div>
     </div></div>
-    <button type="button" id="swap-t" class="swapper"></button>
     <p class="note" id="note" role="status"></p>
     <a class="btn go" href="#reserver">Réserver ce montant</a>
     <noscript><p>Activez JavaScript pour calculer, ou appelez le +226 25 30 65 32.</p></noscript>
@@ -161,6 +161,7 @@ const fr=v=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFracti
 const num=v=>typeof v==='number'&&v>0?v:null, iso=d=>d.toISOString().slice(0,10); // Ouagadougou = heure UTC
 const lire=t=>{const n=Number(String(t).replace(/\s/g,'').replace(',','.'));return n>0&&isFinite(n)?n:0};
 let bce={}, gge={}, publie=null;
+const nom1=c=>CURS[c][0].toLowerCase()+CURS[c].slice(1);
 let sens='achat', cur='USD', saisi='dev', dev=200, cfa=0;
 
 const duJour=()=>!!publie&&publie.slice(0,10)===iso(new Date());
@@ -176,9 +177,9 @@ function calcul(actif){
   if(actif!=='cfa')$('#cfa').value=cfa?f0.format(cfa):'';
   if(actif!=='dev')$('#dev').value=dev?fd.format(dev):'';
   const o=officiel(cur);
-  $('#note').textContent=!t?(epuise(cur)&&sens==='achat'?cur+' indisponible à la vente aujourd\'hui.':'Le taux du '+CURS[cur].toLowerCase()+' est donné en agence.')
-    :t.gge?'1 '+cur+' = '+fr(t.v)+' F CFA, notre taux du jour.'+(o?' Cours officiel : '+fr(o)+'.':'')
-    :'Estimation au cours officiel (1 '+cur+' = '+fr(t.v)+' F CFA), hors marge. Le prix au guichet sera différent.';
+  $('#note').textContent=!t?(epuise(cur)&&sens==='achat'?CURS[cur]+' : indisponible à la vente aujourd\'hui.':CURS[cur]+' : prix donné en agence. Appelez ou écrivez-nous.')
+    :t.gge?'1 '+nom1(cur)+' = '+fr(t.v)+' F CFA, notre prix du jour.'+(o?' Cours officiel : '+fr(o)+'.':'')
+    :'Estimation au cours officiel : 1 '+nom1(cur)+' = '+fr(t.v)+' F CFA. Notre prix sera différent, car la marge n\'est pas incluse.';
   $('#r-sens').textContent=sens==='achat'?'Vous achetez':'Vous vendez';
   $('#r-mt').textContent=dev?fd.format(dev)+' '+cur+(cfa?(t.gge?', soit environ ':', estimation hors marge ')+f0.format(cfa)+' F CFA':''):'Aucun montant';
 }
@@ -186,20 +187,20 @@ function direction(){
   const a=sens==='achat', p=$('.in');
   p.append($(a?'#l-cfa':'#l-dev'),$(a?'#l-dev':'#l-cfa'));
   $('#l-cfa label').textContent=a?'Vous donnez':'Vous recevez';$('#l-dev label').textContent=a?'Vous recevez':'Vous donnez';
-  $('#swap-t').textContent=a?'J\'ai des devises à vendre':'Je veux acheter des devises';
+  document.querySelectorAll('[data-sens]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sens===sens));
 }
-$('#cur').innerHTML=Object.keys(CURS).map(c=>`<option value="${c}">${c}</option>`).join('');
+$('#cur').innerHTML=Object.keys(CURS).map(c=>`<option value="${c}">${CURS[c]}</option>`).join('');
 $('#cur').onchange=e=>{cur=e.target.value;calcul()};
 $('#dev').oninput=e=>{saisi='dev';dev=lire(e.target.value);calcul('dev')};
 $('#cfa').oninput=e=>{saisi='cfa';cfa=lire(e.target.value);calcul('cfa')};
 for(const i of ['#dev','#cfa']){$(i).onfocus=e=>e.target.select();$(i).onblur=()=>calcul()}
-$('#swap-t').onclick=()=>{sens=sens==='achat'?'vente':'achat';direction();calcul()};
+document.querySelectorAll('[data-sens]').forEach(b=>b.onclick=()=>{sens=b.dataset.sens;direction();calcul()});
 
 /* taux */
 function tableau(){
   const j=duJour();
   $('#t-info').textContent=j?'En F CFA pour 1 unité. Mis à jour à '+new Date(publie).toLocaleTimeString('fr-FR',{timeZone:'Africa/Ouagadougou',hour:'2-digit',minute:'2-digit'})+'.':'Nos prix du jour ne sont pas encore publiés. Voici le cours officiel, en F CFA pour 1 unité.';
-  $('#t-head').innerHTML=j?'<tr><th scope="col">Devise</th><th scope="col">Nous achetons</th><th scope="col">Nous vendons</th></tr>':'<tr><th scope="col">Devise</th><th scope="col">Cours officiel</th></tr>';
+  $('#t-head').innerHTML=j?'<tr><th scope="col">Devise</th><th scope="col">Si vous vendez</th><th scope="col">Si vous achetez</th></tr>':'<tr><th scope="col">Devise</th><th scope="col">Cours officiel</th></tr>';
   const td=(v,na='en agence')=>v?`<td>${fr(v)}</td>`:`<td class="na">${na}</td>`;
   $('#t-body').innerHTML=Object.keys(CURS).map(c=>`<tr><td><button type="button" data-c="${c}">${CURS[c]}</button></td>${j?td(prix(c,'vente'))+td(prix(c,'achat'),epuise(c)?'indisponible':'en agence'):td(officiel(c))}</tr>`).join('');
 }
