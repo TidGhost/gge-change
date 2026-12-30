@@ -74,6 +74,9 @@ $('#verifier').onclick=()=>{
   if(pb)return info(pb);info('');
   $('#recap').innerHTML=Object.entries(gge).map(([c,o])=>`<tr><td><b>${c}</b></td><td>${fr(o.rachat)}</td><td>${fr(o.vente)}</td><td>${o.stock?'oui':'non'}</td></tr>`).join('');
   const al=[];for(const[c,o]of Object.entries(gge))for(const k of ['rachat','vente']){const a=etat.gge[c][k];if(!o[k])continue;if(a&&Math.abs(o[k]-a)/a>.05)al.push(`${c} ${CH[k]} : ${fr(a)} → ${fr(o[k])}, plus de 5 % d'écart avec le taux précédent`);else if(!a&&off[c]&&Math.abs(o[k]-off[c])/off[c]>.1)al.push(`${c} ${CH[k]} : ${fr(o[k])}, plus de 10 % d'écart avec le cours officiel`)}
+  for(const[c,o]of Object.entries(gge)){if(!off[c])continue;
+    if(o.vente&&o.vente<off[c])al.push(`${c} vente : ${fr(o.vente)}, en dessous du cours officiel (${fr(Math.round(off[c]*100)/100)}). Risque de vendre à perte`);
+    if(o.rachat&&o.rachat>off[c])al.push(`${c} achat : ${fr(o.rachat)}, au-dessus du cours officiel (${fr(Math.round(off[c]*100)/100)}). Risque d'acheter trop cher`)}
   $('#alertes').innerHTML=al.length?`<div class="msg warn"><b>Vérifiez bien :</b><br>${al.join('<br>')}<label class="st"><input type="checkbox" id="sur">Ces taux sont corrects</label></div>`:'';
   $('#publier').disabled=!!al.length;if(al.length)$('#sur').onchange=e=>$('#publier').disabled=!e.target.checked;voir('verif')};
 $('#retour').onclick=()=>{voir('saisie');info('')};
